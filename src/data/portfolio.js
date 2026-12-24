@@ -233,7 +233,7 @@ export const careers = [
       en: 'Wrote 12 procedures by request type, with verified SQL and rollback queries.',
     },
     result: {
-      ko: '반복 요청을 SQL 모음으로 표준화해 건당 처리 시간을 30분~1시간에서 약 15분으로, 하루 처리량을 5~6건에서 15건 이상으로 늘렸습니다. 약 1만 개 업체 계정의 잔액을 점검해 불일치를 찾아 바로잡음.',
+      ko: '반복 요청을 SQL 모음으로 표준화해 건당 처리 시간을 30분~1시간에서 약 15분으로, 하루 처리량을 5~6건에서 15건 이상으로 늘렸습니다. 약 1만 개 업체 계정의 잔액을 점검해 불일치를 찾아 바로잡았습니다.',
       en: 'Cut handling time from 30–60 minutes to about 15 minutes per request. Raised daily throughput from 5–6 requests to 15+. Audited balances across about 10,000 business accounts and fixed the mismatches found.',
     },
   },
