@@ -17,7 +17,7 @@ export default {
     catAlt: "Julie's cheese cat character",
   },
   header: { home: (name) => `${name}, back to top`, language: 'Language' },
-  footer: { updated: 'Last updated' },
+  footer: { updated: 'Last updated', source: 'Source of this site' },
   notFound: {
     title: 'Page not found',
     text: 'The address has changed or the page does not exist.',
@@ -53,6 +53,7 @@ export default {
     ai: 'AI',
     detail: 'Details',
     site: 'Live site',
+    code: 'Code',
     blog: 'Write-up',
   },
   beforeAfter: { before: 'Before', after: 'After' },

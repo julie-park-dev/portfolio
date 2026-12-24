@@ -174,7 +174,7 @@ export default function AskArea({ visible = true, inPanel = false, onSource = ju
               <p className="m-0 text-[#E4E4EC]">{answer.error}</p>
             ) : (
               <>
-                <p className="m-0 text-[#E4E4EC] break-keep">{answer.a}</p>
+                <p className="m-0 text-[#E4E4EC] break-keep [overflow-wrap:anywhere]">{answer.a}</p>
                 {answer.sources?.length > 0 && (
                   <p className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-[#A0A3B1]">
                     {t.sources}

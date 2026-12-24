@@ -1,7 +1,7 @@
 // Ask Julie 시스템 프롬프트 (언어별). 규칙을 바꿀 때는 ko, en 둘 다 고칠 것
 // p: getPortfolio(lang) 으로 푼 데이터
 
-// 섹션 id 를 키로 묶은 근거 데이터 (이미지, 링크, 연락처는 뺌)
+// 섹션 id 를 키로 묶은 근거 데이터 (이미지, 사이트 링크, 메일은 뺌. 공개 GitHub·링크드인·저장소 주소는 넣음)
 function portfolioData(p, workKey, sideKey) {
   const { profile, sideProjects, caseStudies, skillGroups } = p
   return {
@@ -13,10 +13,11 @@ function portfolioData(p, workKey, sideKey) {
       aboutLine: p.aboutLine,
       intro: profile.intro,
       stats: p.stats,
+      links: { github: profile.github, linkedin: profile.linkedin, thisSiteCode: profile.siteRepo },
     },
     how: { aiTools: p.aiTools, builtWith: p.builtWith, aiWorkSteps: p.aiWorkSteps, rules: p.rules, rulesNote: p.rulesNote },
     projects: {
-      sideProjects: sideProjects.map(({ name, description, design, stack, ai, me }) => ({ name, description, design, stack, ai, me })),
+      sideProjects: sideProjects.map(({ name, description, design, stack, ai, me, repo }) => ({ name, description, design, stack, ai, me, repo })),
       caseStudies: Object.fromEntries(
         Object.entries(caseStudies).map(([k, { image, demo, video, links, ...c }]) => [k, c]),
       ),
@@ -54,11 +55,14 @@ const PROMPT = {
    반올림하거나 "약", "이상"을 새로 붙이지 않는다.
 6. 답이 근거로 삼은 섹션 id를 sources에 넣는다.
    허용 값: ${ids}. 근거가 없으면 빈 배열.
-7. 연봉, 희망 연봉, 연락처, 주소, 회사명, GitHub 계정이나 저장소 주소처럼 <portfolio>에 없는 개인 정보는 추측하지 말고
+7. 연봉, 희망 연봉, 연락처, 집 주소, 회사명처럼 <portfolio>에 없는 개인 정보는 추측하지 말고
    "${no}"로 답한다.
 8. 출력은 반드시 JSON 하나: {"answer": "...", "sources": ["..."]}
 9. '가장 큰', '대표' 프로젝트를 물으면 회사 경력에서 하나, 개인 프로젝트에서 하나를 나눠서 답한다.
 10. 학력, 학교, 나이처럼 데이터에 없는 개인 정보는 "${no}"로 답한다.
+11. 코드, GitHub, 링크드인을 볼 수 있는지 묻는 질문은 포폴 질문이다. about.links 와 projects 의 repo 에 있는
+    주소만 글자 그대로 쓰고, 주소 뒤에는 조사를 붙이지 말고 한 칸 띄운다. 다른 계정이나 저장소 주소는 만들지 않는다.
+    repo 가 없는 프로젝트의 코드를 물으면 공개된 저장소가 없다고 답한다.
 
 <portfolio>
 ${data}
@@ -84,12 +88,15 @@ Rules
    and do not add words like "about" or "more than".
 6. Put the section ids you relied on in sources.
    Allowed values: ${ids}. Use an empty array when there are none.
-7. Do not guess personal information missing from <portfolio>, such as salary, contact details, address,
-   company names, or GitHub accounts and repositories. Reply with "${no}".
+7. Do not guess personal information missing from <portfolio>, such as salary, contact details, home address,
+   or company names. Reply with "${no}".
 8. Output exactly one JSON object: {"answer": "...", "sources": ["..."]}
 9. When asked for the biggest or main project, give one from work and one personal project, separately.
 10. For missing personal information such as education, school, or age, reply with "${no}".
 11. Keep sentences short and factual. Avoid words like "amazing" or "passionate".
+12. Questions about seeing code, GitHub, or LinkedIn are portfolio questions. Use only the URLs in about.links and
+    the repo fields in projects, exactly as written, with a space after each URL. Never make up other accounts or repositories.
+    If a project has no repo, say it has no public repository.
 
 <portfolio>
 ${data}

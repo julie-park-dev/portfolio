@@ -16,6 +16,7 @@ export const toastProject = {
     en: 'Three.js, React Three Fiber, TypeScript, Web Audio API, Cloudflare Pages, D1',
   },
   demo: GAME,
+  repo: 'https://github.com/julie-park-dev/asak-toast',
   image: '/portfolio/toast.webp',
   ai: {
     ko: '구현, 단위·E2E 테스트 자동화, 성능 측정과 최적화',

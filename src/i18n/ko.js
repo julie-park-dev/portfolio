@@ -16,7 +16,7 @@ export default {
     catAlt: 'Julie의 치즈냥 캐릭터',
   },
   header: { home: (name) => `${name}, 맨 위로`, language: '언어 선택' },
-  footer: { updated: '마지막 업데이트' },
+  footer: { updated: '마지막 업데이트', source: '이 사이트 코드' },
   notFound: {
     title: '페이지를 찾을 수 없어요',
     text: '주소가 바뀌었거나 없는 페이지입니다.',
@@ -52,6 +52,7 @@ export default {
     ai: 'AI',
     detail: '자세히 보기',
     site: '사이트',
+    code: '코드',
     blog: '제작기',
   },
   beforeAfter: { before: '전', after: '후' },

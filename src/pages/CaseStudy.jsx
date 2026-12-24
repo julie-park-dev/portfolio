@@ -18,9 +18,16 @@ export default function CaseStudy() {
   const { id } = useParams()
   const text = useT()
   const t = text.caseStudy
-  const { caseStudies } = usePortfolio()
+  const { caseStudies, sideProjects } = usePortfolio()
   const cs = caseStudies[id]
   if (!cs) return <Navigate to="/projects" replace />
+
+  // 버튼 줄: links(없으면 demo) 뒤에 공개 저장소(sideProjects 의 repo)
+  const repo = sideProjects.find((p) => p.id === id)?.repo
+  const links = [
+    ...(has(cs.links) ? cs.links : cs.demo ? [{ label: t.visit, href: cs.demo, primary: true }] : []),
+    ...(repo ? [{ label: text.projects.code, href: repo }] : []),
+  ]
 
   const overview = (cs.overview || []).filter((o) => has(o.value))
   const split = cs.aiSplit || {}
@@ -47,17 +54,7 @@ export default function CaseStudy() {
             <h1 className="m-0 text-[32px] leading-[1.3] font-bold break-keep">{cs.title}</h1>
             {cs.subtitle && <p className="m-0 -mt-1 text-[16px] font-semibold text-pf-accent break-keep">{cs.subtitle}</p>}
             {cs.summary && <p className="m-0 text-[17px] leading-[1.7] text-pf-muted break-keep">{cs.summary}</p>}
-            {has(cs.links) && <CaseLinks links={cs.links} />}
-            {!has(cs.links) && cs.demo && (
-              <a
-                href={cs.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="self-start mt-1 px-4 py-2.5 rounded-lg bg-pf-accent hover:bg-pf-accent-hover text-white text-sm font-semibold"
-              >
-                {t.visit}
-              </a>
-            )}
+            {has(links) && <CaseLinks links={links} />}
           </div>
         </div>
       </div>

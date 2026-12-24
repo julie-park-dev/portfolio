@@ -18,6 +18,9 @@ export const profile = {
     },
   ],
   email: 'wnfl2828@gmail.com', // Contact 버튼·푸터 [복사]로 클립보드에 복사. 비어 있으면 숨김
+  github: 'https://github.com/julie-park-dev', // Contact 띠 아이콘 링크, Ask Julie 답변 근거. 비어 있으면 숨김
+  linkedin: 'https://www.linkedin.com/in/julie-park-dev/', // 위와 같음
+  siteRepo: 'https://github.com/julie-park-dev/portfolio', // 푸터 "이 사이트 코드", Ask Julie 답변 근거
   resume: '/resume.pdf', // public/resume.pdf 가 없으면 버튼이 숨겨짐
   updated: { ko: '2026.12', en: 'Dec 2026' }, // 푸터 "마지막 업데이트"
 }
@@ -269,7 +272,8 @@ export const sideTitle = { ko: '직접 기획하고 배포한 것들', en: 'Plan
 // image 가 없으면 캡처 자리에 프로젝트 이름만 표시
 // featured: true 면 홈에도 표시, false 면 /projects 에만 표시. 홈과 /projects 순서는 이 배열 순서
 // 홈은 앞의 4개만 featured (데스크톱 2×2, 빈칸 없음). 5~8번은 홈 "더 보기" 줄과 /projects 에만
-// demo(사이트), blog(제작기) 는 값이 있을 때만 링크로 표시
+// demo(사이트), repo(코드), blog(제작기) 는 값이 있을 때만 링크로 표시
+// repo 는 공개 저장소가 있는 프로젝트만. 카드, 상세 페이지, Ask Julie 가 같은 값을 씀
 // badge 는 이름 옆 작은 배지(예: '운영 중'). 비어 있으면 숨김
 // me(내가 결정한 일), ai(AI가 한 일)는 설명 아래 두 줄(결정 줄 먼저). 빈 값이면 그 줄 숨김
 export const sideProjects = [
@@ -325,6 +329,7 @@ export const sideProjects = [
     },
     stack: 'Node.js, GitHub Actions, Supabase',
     demo: 'https://ticket-please.pages.dev/',
+    repo: 'https://github.com/julie-park-dev/ticket-open-calendar',
     image: '/portfolio/ticket.png',
     ai: { ko: '예매처별 수집기 코드', en: 'Scrapers for each ticketing site' },
     me: { ko: '수집 대상, 일정 표시 규칙, 자동 수집 주기', en: 'What to collect, how dates are shown, how often it runs' },
