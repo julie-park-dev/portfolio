@@ -1,7 +1,7 @@
 // 아삭 토스트 (별도 저장소). 수치는 그 저장소 main README "측정값"(2026-12-21, PR #5~#7 머지 후 최종 빌드) 기준
 // portfolio.js 가 sideProjects 맨 앞과 caseStudies.toast 에 넣는다 (Ask Julie 도 같은 데이터를 씀)
 
-const GAME = 'https://toast-griddle.pages.dev'
+const GAME = 'https://sando-shift.pages.dev'
 
 export const toastProject = {
   id: 'toast',
