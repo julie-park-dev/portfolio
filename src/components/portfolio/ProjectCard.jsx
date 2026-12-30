@@ -30,13 +30,13 @@ export function ProjectGrid({ projects, cols = 3 }) {
 // 사이드 프로젝트 카드. 캡처는 16:9, 없거나 못 불러오면 빈 칸에 이름만 표시.
 // 768px 미만은 짧게: 이미지, 제목, 배지, 설명 한 줄, 링크만 (결정·AI 줄, 설계 문장, 기술 줄 숨김)
 export default function ProjectCard({ project, index = 0 }) {
-  const { id, name, image, badge, description, ai, me, design, stack, demo, repo, blog } = project
+  const { id, name, image, badge, description, ai, me, design, stack, demo, demoLabel, repo, blog } = project
   const t = useT().projects
   const { caseStudies } = usePortfolio()
   const [imgFailed, setImgFailed] = useState(false)
   const [imgLoaded, setImgLoaded] = useState(false)
   const links = [
-    demo && { href: demo, label: t.site },
+    demo && { href: demo, label: demoLabel || t.site },
     repo && { href: repo, label: t.code },
     blog && { href: blog, label: t.blog },
   ].filter(Boolean)
